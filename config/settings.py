@@ -130,3 +130,19 @@ MAILERS = {
     },
 }
 AUTH_USER_MODEL = 'users.User'
+
+INSTALLED_APPS += ["messenger"]
+LOGIN_URL = "login"
+LOGIN_REDIRECT_URL = "chat_list"
+LOGOUT_REDIRECT_URL = "login"
+
+# Sinov rejimi: xat yuborilmaydi, terminalga chiqadi
+MAILERS = {"default": {"BACKEND": "django.core.mail.backends.console.EmailBackend"}}
+
+INSTALLED_APPS += ["places"]
+
+DATABASES = {"default": {
+    "ENGINE": "django.db.backends.postgresql",
+    "NAME": "maxalla", "USER": "maxalla",
+    "HOST": "localhost", "PORT": "5432",
+}}

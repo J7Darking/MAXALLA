@@ -1,0 +1,12 @@
+{% extends "messenger/base.html" %}
+{% block body %}
+<div class="box" style="max-width:600px;margin-top:20px">
+  <h2>{{ mahalla.name }} e'lonlari</h2>
+  {% if form %}
+  <form method="post">{% csrf_token %}{{ form.as_p }}<button class="btn">E'lon qilish</button></form>
+  {% endif %}
+  {% for a in items %}
+  <div class="person"><b>{{ a.title }}</b><br>{{ a.text|linebreaksbr }}<br><small>{{ a.author }} · {{ a.created_at|date:"d.m.Y H:i" }}</small></div>
+  {% empty %}<p>Hozircha e'lon yo'q.</p>{% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,11 @@
+{% extends "messenger/base.html" %}
+{% block body %}
+<div class="box" style="margin-top:20px">
+  <h2>{{ place.name }}</h2>
+  <p>{{ place.address }} · {{ place.capacity }} kishilik</p>
+  <p><a target="_blank" href="https://yandex.uz/maps/?text={{ place.address|urlencode }}">Xaritada ko'rish</a></p><br>
+  <form method="post">{% csrf_token %}{{ form.as_p }}<button class="btn">Bron qilish</button></form>
+  <br><h3>Band vaqtlar</h3>
+  {% for b in busy %}<p>{{ b.date|date:"d.m.Y" }}, {{ b.get_slot_display }}</p>{% empty %}<p>Hammasi bo'sh</p>{% endfor %}
+</div>
+{% endblock %}

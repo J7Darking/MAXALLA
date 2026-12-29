@@ -1,0 +1,31 @@
+{% extends "messenger/base.html" %}
+{% block body %}
+<div class="app">
+  <aside>
+    <header>Suhbatlar</header>
+    {% for p in people %}
+      <a class="person {% if p.pk == other.pk %}on{% endif %}" href="{% url 'chat' p.pk %}">{{ p.username }}</a>
+    {% empty %}
+      <p class="person">Hozircha boshqa foydalanuvchi yo'q</p>
+    {% endfor %}
+  </aside>
+  <main>
+    {% if other %}
+      <header>{{ other.username }}</header>
+      <div id="log">
+        {% for m in chat_messages %}
+          <div class="msg {% if m.sender_id == request.user.pk %}me{% endif %}">{{ m.text }}<small>{{ m.created_at|date:"H:i" }}</small></div>
+        {% endfor %}
+      </div>
+      <form class="send" method="post">
+        {% csrf_token %}
+        <input name="text" maxlength="4000" placeholder="Xabar yozing..." autocomplete="off" autofocus required>
+        <button class="btn">Yuborish</button>
+      </form>
+      <script>const log = document.getElementById("log"); log.scrollTop = log.scrollHeight;</script>
+    {% else %}
+      <div id="log"><p>Suhbatdoshni tanlang</p></div>
+    {% endif %}
+  </main>
+</div>
+{% endblock %}

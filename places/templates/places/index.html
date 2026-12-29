@@ -1,0 +1,17 @@
+{% extends "messenger/base.html" %}
+{% block body %}
+<div class="box" style="max-width:600px;margin-top:20px">
+  <h2>{{ mahalla.name }} choyxonalari</h2>
+  {% for p in places %}<a class="person" href="{% url 'choyxona' p.pk %}"><b>{{ p.name }}</b><br>{{ p.address }}</a>
+  {% empty %}<p>Hozircha choyxona qo'shilmagan.</p>{% endfor %}
+  <br><h3>Mening bronlarim</h3>
+  {% for b in mine %}<p>{{ b.choyxona }}: {{ b.date|date:"d.m.Y" }}, {{ b.get_slot_display }}: {{ b.get_status_display }}</p>
+  {% empty %}<p>Yo'q</p>{% endfor %}
+  {% if incoming %}<br><h3>Yangi so'rovlar</h3>{% endif %}
+  {% for b in incoming %}
+    <p>{{ b.choyxona }}: {{ b.date|date:"d.m.Y" }}, {{ b.get_slot_display }}, {{ b.user }}, {{ b.phone }}</p>
+    <form method="post" action="{% url 'decide' b.pk 'ok' %}">{% csrf_token %}<button>Tasdiqlash</button></form>
+    <form method="post" action="{% url 'decide' b.pk 'no' %}">{% csrf_token %}<button>Rad etish</button></form>
+  {% endfor %}
+</div>
+{% endblock %}

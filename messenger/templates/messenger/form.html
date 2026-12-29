@@ -1,0 +1,16 @@
+{% extends "messenger/base.html" %}
+{% block body %}
+<div class="box">
+  <h3>{{ title }}</h3><br>
+  {% if button and form %}
+  <form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button class="btn">{{ button }}</button>
+  </form>
+  {% elif button %}
+  <p>Havola eskirgan yoki ishlatilgan.</p>
+  {% endif %}
+  <p style="margin-top:12px"><a href="{% url 'login' %}">Kirish sahifasi</a></p>
+</div>
+{% endblock %}

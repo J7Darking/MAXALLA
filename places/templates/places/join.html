@@ -1,0 +1,9 @@
+{% extends "messenger/base.html" %}
+{% block body %}
+<form class="box" method="post">
+  {% csrf_token %}
+  <h3>Mahallangizni tanlang</h3><br>
+  <select name="mahalla" required>{% for m in mahallas %}<option value="{{ m.pk }}">{{ m }}</option>{% endfor %}</select>
+  <br><br><button class="btn">Saqlash</button>
+</form>
+{% endblock %}

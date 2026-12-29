@@ -1,0 +1,13 @@
+{% extends "messenger/base.html" %}
+{% block body %}
+<form class="box" method="post">
+  {% csrf_token %}
+  <h2>MAXALLA</h2><br>
+  {% if form.errors %}<p>Login yoki parol noto'g'ri.</p><br>{% endif %}
+  <input name="username" placeholder="Login" required autofocus>
+  <input name="password" type="password" placeholder="Parol" required>
+  <button class="btn">Kirish</button>
+  <p style="margin-top:12px"><a href="{% url 'register' %}">Ro'yxatdan o'tish</a></p>
+  <p><a href="{% url 'password_reset' %}">Parolni unutdim</a></p>
+</form>
+{% endblock %}
