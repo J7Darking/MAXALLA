@@ -1,3 +1,4 @@
+from config.validators import validate_upload
 from django.conf import settings
 from django.db import models
 
@@ -50,6 +51,7 @@ class Announcement(models.Model):
     author = models.ForeignKey(U, on_delete=models.PROTECT)
     title = models.CharField("sarlavha", max_length=150)
     text = models.TextField("matn", max_length=3000)
+    file = models.FileField("fayl", upload_to="announcements/%Y/%m/", blank=True, validators=[validate_upload])
     created_at = models.DateTimeField(auto_now_add=True)
 
     class Meta:

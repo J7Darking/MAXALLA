@@ -8,7 +8,7 @@ from .models import Announcement, Resident
 class AnnouncementForm(forms.ModelForm):
     class Meta:
         model = Announcement
-        fields = ["title", "text"]
+        fields = ["title", "text", "file"]
 
 
 @login_required
@@ -18,7 +18,7 @@ def news(request):
         return redirect("places")
     form = None
     if resident.is_vakil:
-        form = AnnouncementForm(request.POST or None)
+        form = AnnouncementForm(request.POST or None, request.FILES or None)
         if form.is_valid():
             form.instance.mahalla = resident.mahalla
             form.instance.author = request.user

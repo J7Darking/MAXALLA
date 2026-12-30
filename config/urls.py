@@ -3,7 +3,8 @@ from django.contrib.auth import views as auth
 from django.urls import include, path, reverse_lazy
 
 from messenger.accounts import register
-
+from django.conf import settings
+from django.conf.urls.static import static
 FORM = "messenger/form.html"
 
 urlpatterns = [
@@ -25,3 +26,4 @@ urlpatterns = [
     path("", include("messenger.urls")),
     path("byudjet/", include("transparency.urls")),
 ]
+urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

@@ -146,3 +146,5 @@ DATABASES = {"default": {
     "NAME": "maxalla", "USER": "maxalla",
     "HOST": "localhost", "PORT": "5432",
 }}
+MEDIA_URL = "/media/"
+MEDIA_ROOT = BASE_DIR / "media"

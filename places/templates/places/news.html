@@ -3,10 +3,10 @@
 <div class="box" style="max-width:600px;margin-top:20px">
   <h2>{{ mahalla.name }} e'lonlari</h2>
   {% if form %}
-  <form method="post">{% csrf_token %}{{ form.as_p }}<button class="btn">E'lon qilish</button></form>
+  <form method="post" enctype="multipart/form-data">{% csrf_token %}{{ form.as_p }}<button class="btn">E'lon qilish</button></form>
   {% endif %}
   {% for a in items %}
-  <div class="person"><b>{{ a.title }}</b><br>{{ a.text|linebreaksbr }}<br><small>{{ a.author }} · {{ a.created_at|date:"d.m.Y H:i" }}</small></div>
+  <div class="person"><b>{{ a.title }}</b><br>{{ a.text|linebreaksbr }}<br>{% if a.file %}{% with n=a.file.name|lower %}{% if n|slice:"-4:" == ".jpg" or n|slice:"-4:" == ".png" or n|slice:"-5:" == ".jpeg" %}<a href="{{ a.file.url }}" target="_blank"><img src="{{ a.file.url }}" alt="" style="max-width:100%;border-radius:10px;margin:8px 0"></a><br>{% else %}<a href="{{ a.file.url }}" target="_blank">📎 Faylni ochish</a><br>{% endif %}{% endwith %}{% endif %}<small>{{ a.author }} · {{ a.created_at|date:"d.m.Y H:i" }}</small></div>
   {% empty %}<p>Hozircha e'lon yo'q.</p>{% endfor %}
 </div>
 {% endblock %}
