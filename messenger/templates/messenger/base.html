@@ -41,6 +41,7 @@ body{display:flex;flex-direction:column}
   <a href="{% url 'chat_list' %}" {% if page == 'chat_list' or page == 'chat' %}class="on"{% endif %}>Chat</a>
   <a href="{% url 'news' %}" {% if page == 'news' %}class="on"{% endif %}>E'lonlar</a>
   <a href="{% url 'places' %}" {% if page == 'places' or page == 'choyxona' %}class="on"{% endif %}>Choyxonalar</a>
+  <a href="{% url 'appeals' %}" {% if page == 'appeals' %}class="on"{% endif %}>Murojaatlar</a>
   <a href="{% url 'budget' %}" {% if page == 'budget' %}class="on"{% endif %}>Byudjet</a>
   <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button>Chiqish</button></form>
 </nav>

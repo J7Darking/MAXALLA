@@ -1,0 +1,24 @@
+{% extends "messenger/base.html" %}
+{% block body %}
+<div class="box" style="max-width:600px;margin-top:20px">
+  <h2>Murojaatlar</h2>
+  <form method="post" enctype="multipart/form-data">{% csrf_token %}{{ form.as_p }}<button class="btn">Yuborish</button></form>
+  {% for a in items %}
+  <div class="person">
+    <b>{{ a.title }}</b> · {{ a.get_status_display }}<br>
+    {{ a.text|linebreaksbr }}<br>
+    {% if a.file %}<a href="{% url 'appeal_file' a.pk %}">📎 Faylni yuklab olish</a><br>{% endif %}
+    <small>{{ a.author }} · {{ a.created_at|date:"d.m.Y H:i" }}</small>
+    {% if a.reply %}<p><b>Vakil javobi:</b> {{ a.reply|linebreaksbr }}</p>{% endif %}
+    {% if is_vakil %}
+    <form method="post">{% csrf_token %}
+      <input type="hidden" name="appeal_id" value="{{ a.pk }}">
+      <select name="status">{% for value, label in statuses %}<option value="{{ value }}" {% if value == a.status %}selected{% endif %}>{{ label }}</option>{% endfor %}</select>
+      <textarea name="reply" maxlength="3000" placeholder="Javob">{{ a.reply }}</textarea>
+      <button class="btn">Saqlash</button>
+    </form>
+    {% endif %}
+  </div>
+  {% empty %}<p>Hozircha murojaat yo'q.</p>{% endfor %}
+</div>
+{% endblock %}

@@ -6,3 +6,7 @@ admin.site.register([Mahalla, Resident, Choyxona, Booking])
 from .models import Announcement
 
 admin.site.register(Announcement)
+
+from .models import Appeal
+
+admin.site.register(Appeal)

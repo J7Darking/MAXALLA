@@ -1,3 +1,4 @@
+from messenger.models import private_storage
 from config.validators import validate_upload
 from django.conf import settings
 from django.db import models
@@ -52,6 +53,26 @@ class Announcement(models.Model):
     title = models.CharField("sarlavha", max_length=150)
     text = models.TextField("matn", max_length=3000)
     file = models.FileField("fayl", upload_to="announcements/%Y/%m/", blank=True, validators=[validate_upload])
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["-created_at", "-id"]
+
+
+class Appeal(models.Model):
+    class Status(models.TextChoices):
+        NEW = "new", "Yangi"
+        ACCEPTED = "accepted", "Qabul qilindi"
+        DONE = "done", "Bajarildi"
+
+    mahalla = models.ForeignKey(Mahalla, on_delete=models.CASCADE)
+    author = models.ForeignKey(U, on_delete=models.CASCADE)
+    title = models.CharField("sarlavha", max_length=150)
+    text = models.TextField("matn", max_length=3000)
+    file = models.FileField("fayl", upload_to="appeals/%Y/%m/", storage=private_storage,
+                            blank=True, max_length=255, validators=[validate_upload])
+    status = models.CharField("holat", max_length=10, choices=Status.choices, default=Status.NEW)
+    reply = models.TextField("javob", max_length=3000, blank=True)
     created_at = models.DateTimeField(auto_now_add=True)
 
     class Meta:
