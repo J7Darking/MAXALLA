@@ -1,0 +1,45 @@
+{% extends "messenger/base.html" %}
+
+{% block body %}
+<style>
+  .budget{max-width:900px;margin:20px auto;padding:0 14px}
+  .budget h2{color:#1d4ed8}
+  .card{background:#fff;color:#0f172a;border:1px solid #dbeafe;border-radius:12px;padding:16px;margin-bottom:16px}
+  .scroll{overflow-x:auto}
+  .budget table{width:100%;border-collapse:collapse;font-size:14px}
+  .budget th{background:#1d4ed8;color:#fff;text-align:left}
+  .budget th,.budget td{padding:8px 10px;border-bottom:1px solid #dbeafe}
+</style>
+
+<div class="budget">
+  <h2>Mahalla byudjeti</h2>
+  {% if records %}
+  <div class="card"><canvas id="chart" height="110"></canvas></div>
+  <div class="card scroll">
+    <table>
+      <tr><th>Sana</th><th>Mahalla</th><th>Turi</th><th>Nomi</th><th>Summa (so'm)</th><th>Manba</th></tr>
+      {% for r in records %}
+      <tr>
+        <td>{{ r.date|date:"d.m.Y" }}</td><td>{{ r.mahalla }}</td>
+        <td>{{ r.get_kind_display }}</td><td>{{ r.title }}</td>
+        <td>{{ r.amount }}</td><td>{{ r.source }}</td>
+      </tr>
+      {% endfor %}
+    </table>
+  </div>
+  {{ totals|json_script:"totals" }}
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script>
+    const t = JSON.parse(document.getElementById("totals").textContent);
+    new Chart(document.getElementById("chart"), {
+      type: "bar",
+      data: {labels: ["Tushum", "Xarajat"],
+             datasets: [{data: [t.income, t.expense], backgroundColor: ["#1d4ed8", "#93c5fd"]}]},
+      options: {plugins: {legend: {display: false}}}
+    });
+  </script>
+  {% else %}
+  <div class="card">Hozircha ma'lumot kiritilmagan.</div>
+  {% endif %}
+</div>
+{% endblock %}
