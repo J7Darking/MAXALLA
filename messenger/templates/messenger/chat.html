@@ -14,12 +14,14 @@
       <header>{{ other.username }}</header>
       <div id="log">
         {% for m in chat_messages %}
-          <div class="msg {% if m.sender_id == request.user.pk %}me{% endif %}">{{ m.text }}<small>{{ m.created_at|date:"H:i" }}</small></div>
+          <div class="msg {% if m.sender_id == request.user.pk %}me{% endif %}">{{ m.text }}{% if m.file %}{% with n=m.file.name|lower %}{% if n|slice:"-4:" == ".jpg" or n|slice:"-4:" == ".png" or n|slice:"-5:" == ".jpeg" %}<a href="{% url 'chat_file' m.pk %}" target="_blank"><img src="{% url 'chat_file' m.pk %}" alt="rasm" style="display:block;max-width:220px;border-radius:8px"></a>{% else %}<a href="{% url 'chat_file' m.pk %}" style="display:block;color:inherit">📎 Faylni yuklab olish</a>{% endif %}{% endwith %}{% endif %}<small>{{ m.created_at|date:"H:i" }}</small></div>
         {% endfor %}
       </div>
-      <form class="send" method="post">
+      {% if error %}<p style="color:#dc2626;padding:0 12px">{{ error }}</p>{% endif %}
+      <form class="send" method="post" enctype="multipart/form-data">
         {% csrf_token %}
-        <input name="text" maxlength="4000" placeholder="Xabar yozing..." autocomplete="off" autofocus required>
+        <input name="text" maxlength="4000" placeholder="Xabar yozing..." autocomplete="off" autofocus>
+        <input type="file" name="file" accept=".pdf,.docx,.xlsx,.jpg,.jpeg,.png" style="max-width:180px">
         <button class="btn">Yuborish</button>
       </form>
       <script>const log = document.getElementById("log"); log.scrollTop = log.scrollHeight;</script>
