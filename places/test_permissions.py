@@ -8,7 +8,7 @@ from django.test import TestCase
 from django.urls import reverse
 
 from messenger.models import Conversation, Message
-from places.models import Appeal, Mahalla, Resident
+from places.models import Announcement, Appeal, Mahalla, Resident
 
 
 class PermissionTests(TestCase):
@@ -16,7 +16,7 @@ class PermissionTests(TestCase):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
         storage = FileSystemStorage(location=tmp.name)
-        for model in (Message, Appeal):
+        for model in (Message, Appeal, Announcement):
             patcher = mock.patch.object(model._meta.get_field("file"), "storage", storage)
             patcher.start()
             self.addCleanup(patcher.stop)
@@ -74,3 +74,12 @@ class PermissionTests(TestCase):
     def test_anonymous_is_redirected(self):
         for url in (self.chat_url, self.appeal_url):
             self.assertEqual(self.client.get(url).status_code, 302)
+
+    def test_announcement_file(self):
+        item = Announcement.objects.create(
+            mahalla=self.vakil.resident_set.first().mahalla if hasattr(self.vakil, "resident_set")
+            else self.vakil.resident.mahalla,
+            author=self.vakil, title="t", text="t", file=ContentFile(b"x", name="c.pdf"))
+        url = reverse("announcement_file", args=[item.pk])
+        self.assertEqual(self.status(self.neighbor, url), 200)
+        self.assertEqual(self.status(self.other_vakil, url), 404)

@@ -1,4 +1,8 @@
+from pathlib import Path
+
 from django import forms
+from django.http import FileResponse, Http404
+from django.shortcuts import get_object_or_404
 from django.contrib.auth.decorators import login_required
 from django.shortcuts import redirect, render
 
@@ -28,3 +32,15 @@ def news(request):
         "mahalla": resident.mahalla, "form": form,
         "items": Announcement.objects.filter(mahalla=resident.mahalla)[:50],
     })
+
+
+@login_required
+def announcement_file(request, pk):
+    resident = Resident.objects.filter(user=request.user).first()
+    if not resident:
+        raise Http404
+    items = Announcement.objects.filter(mahalla=resident.mahalla).exclude(file="")
+    item = get_object_or_404(items, pk=pk)
+    name = Path(item.file.name).name
+    is_image = name.lower().endswith((".jpg", ".jpeg", ".png"))
+    return FileResponse(item.file.open("rb"), as_attachment=not is_image, filename=name)
