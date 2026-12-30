@@ -23,4 +23,5 @@ urlpatterns = [
         extra_context={"title": "Yangi parol", "button": "Saqlash"}), name="password_reset_confirm"),
     path("choyxona/", include("places.urls")),
     path("", include("messenger.urls")),
+    path("byudjet/", include("transparency.urls")),
 ]
